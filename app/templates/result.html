@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Diagnosis & Advisory - Smart Crop System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-bg"></div>
+
+    <header class="navbar container-fluid">
+        <div class="logo">
+            <i class="fa-solid fa-leaf text-emerald"></i>
+            <span>SmartCrop<span class="text-accent">AI</span></span>
+        </div>
+        <div>
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="container py-4">
+
+        <div class="result-header my-3">
+            <div class="badge badge-lg badge-normal"><i class="fa-solid fa-file-waveform"></i> Diagnostic Record #{{ record.id }}</div>
+            <h1 class="gradient-text my-2">Disease Detection & Treatment Advisory Report</h1>
+            <p class="text-muted">Generated for crop plot <strong>{{ record.crop_name }}</strong> on {{ record.timestamp.strftime('%B %d, %Y at %H:%M') }}</p>
+        </div>
+
+        <div class="grid-2-col my-4">
+            <!-- Diagnosis Summary Card -->
+            <div class="glass-card">
+                <h3 class="card-title"><i class="fa-solid fa-magnifying-glass-chart text-emerald"></i> Image Analysis Result</h3>
+                
+                <div class="result-image-container">
+                    <img src="{{ url_for('static', filename=record.image_path) }}" alt="Diagnosed Leaf Image" class="result-img">
+                </div>
+
+                <div class="diagnosis-box my-3">
+                    <div class="diagnosis-name">
+                        {% if 'Healthy' in record.disease_detected %}
+                            <i class="fa-solid fa-circle-check text-emerald"></i>
+                        {% else %}
+                            <i class="fa-solid fa-circle-exclamation text-orange"></i>
+                        {% endif %}
+                        <span>{{ record.disease_detected }}</span>
+                    </div>
+
+                    <div class="confidence-bar-wrapper my-2">
+                        <div class="confidence-header">
+                            <span>AI Confidence Score</span>
+                            <strong>{{ record.confidence }}%</strong>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" style="width: {{ record.confidence }}%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="meta-tags mt-3">
+                        <span class="tag"><strong>Crop:</strong> {{ record.crop_name }}</span>
+                        <span class="tag"><strong>Severity:</strong> {{ record.severity }}</span>
+                        <span class="tag"><strong>Urgency:</strong> {{ advisory.urgency }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Environmental Telemetry Context Card -->
+            <div class="glass-card">
+                <h3 class="card-title"><i class="fa-solid fa-microchip text-emerald"></i> Telemetry at Time of Diagnosis</h3>
+                <p class="text-muted">Micro-environmental parameters recorded from field sensors during image capture.</p>
+
+                <div class="telemetry-grid my-3">
+                    <div class="telemetry-item">
+                        <i class="fa-solid fa-temperature-high text-orange"></i>
+                        <div>
+                            <span class="telemetry-label">Temperature</span>
+                            <span class="telemetry-val">{{ sensors.temperature }}°C</span>
+                        </div>
+                    </div>
+                    <div class="telemetry-item">
+                        <i class="fa-solid fa-droplet text-blue"></i>
+                        <div>
+                            <span class="telemetry-label">Humidity</span>
+                            <span class="telemetry-val">{{ sensors.humidity }}%</span>
+                        </div>
+                    </div>
+                    <div class="telemetry-item">
+                        <i class="fa-solid fa-water text-emerald"></i>
+                        <div>
+                            <span class="telemetry-label">Soil Moisture</span>
+                            <span class="telemetry-val">{{ sensors.soil_moisture }}%</span>
+                        </div>
+                    </div>
+                    <div class="telemetry-item">
+                        <i class="fa-solid fa-shield-cat text-accent"></i>
+                        <div>
+                            <span class="telemetry-label">System State</span>
+                            <span class="telemetry-val">{{ sensors.status }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-4">
+                    <i class="fa-solid fa-circle-info"></i> <strong>Agronomic Note:</strong> Temperature ({{ sensors.temperature }}°C) combined with high humidity ({{ sensors.humidity }}%) accelerates foliar fungal spore germination. Follow immediate advisory below.
+                </div>
+            </div>
+        </div>
+
+        <!-- Treatment Advisory Recommendations -->
+        <div class="glass-card my-4">
+            <h2 class="card-title"><i class="fa-solid fa-kit-medical text-emerald"></i> Treatment Advisory & Management Protocol</h2>
+            
+            <div class="advisory-sections grid-3-col my-3">
+                
+                <!-- Immediate Actions -->
+                <div class="advisory-box action-danger">
+                    <h4><i class="fa-solid fa-bolt"></i> 1. Immediate Field Actions</h4>
+                    <ul>
+                        {% for action in advisory.immediate_actions %}
+                            <li><i class="fa-solid fa-angles-right"></i> {{ action }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Treatment Recommendations -->
+                <div class="advisory-box action-warning">
+                    <h4><i class="fa-solid fa-prescription-bottle-medical"></i> 2. Recommended Treatments</h4>
+                    <ul>
+                        {% for rx in advisory.treatment_recommendations %}
+                            <li><i class="fa-solid fa-angles-right"></i> {{ rx }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Preventive Protocol -->
+                <div class="advisory-box action-success">
+                    <h4><i class="fa-solid fa-shield-virus"></i> 3. Long-Term Prevention</h4>
+                    <ul>
+                        {% for prev in advisory.preventive_measures %}
+                            <li><i class="fa-solid fa-angles-right"></i> {{ prev }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="print-actions text-right mt-4">
+                <button onclick="window.print()" class="btn btn-outline"><i class="fa-solid fa-print"></i> Print Advisory Report</button>
+                <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary"><i class="fa-solid fa-circle-check"></i> Done & Return to Dashboard</a>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

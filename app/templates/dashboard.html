@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Crop Disease System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="glass-bg"></div>
+
+    <!-- Navigation Header -->
+    <header class="navbar container-fluid">
+        <div class="logo">
+            <i class="fa-solid fa-leaf text-emerald"></i>
+            <span>SmartCrop<span class="text-accent">AI</span></span>
+        </div>
+        <div class="user-profile">
+            <span><i class="fa-solid fa-tractor"></i> {{ farm_name }} ({{ farmer_name }})</span>
+            <a href="{{ url_for('main.logout') }}" class="btn btn-sm btn-outline"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <i class="fa-solid fa-circle-check"></i> {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Metrics Overview Grid -->
+        <h2 class="section-title"><i class="fa-solid fa-chart-pie text-emerald"></i> Farm Metrics & Status Overview</h2>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">Total Farms</span>
+                    <i class="fa-solid fa-mountain-sun metric-icon icon-green"></i>
+                </div>
+                <div class="metric-value">{{ total_farms }}</div>
+                <div class="metric-sub">{{ farm_name }}</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">Registered Crop Plots</span>
+                    <i class="fa-solid fa-seedling metric-icon icon-blue"></i>
+                </div>
+                <div class="metric-value">{{ total_crops }}</div>
+                <div class="metric-sub">Active Field Plots</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">Detected Diseases</span>
+                    <i class="fa-solid fa-bug metric-icon icon-red"></i>
+                </div>
+                <div class="metric-value">{{ detected_diseases }}</div>
+                <div class="metric-sub">Active Treatments Prescribed</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-header">
+                    <span class="metric-title">Healthy Crops</span>
+                    <i class="fa-solid fa-circle-check metric-icon icon-emerald"></i>
+                </div>
+                <div class="metric-value">{{ healthy_crops }}</div>
+                <div class="metric-sub">Optimal Foliage Conditions</div>
+            </div>
+        </div>
+
+        <!-- Simulated Environmental Sensor Data Bar -->
+        <div class="sensor-section glass-card my-4">
+            <div class="sensor-header">
+                <h3><i class="fa-solid fa-tower-broadcast text-emerald"></i> Environmental Monitoring (Simulated MQTT IoT Nodes)</h3>
+                <span class="badge badge-normal" id="sensorStatusBadge"><i class="fa-solid fa-wifi"></i> Status: {{ sensors.status }}</span>
+            </div>
+            
+            <div class="sensor-grid">
+                <div class="sensor-card">
+                    <div class="sensor-icon"><i class="fa-solid fa-temperature-high text-orange"></i></div>
+                    <div class="sensor-info">
+                        <span class="sensor-label">Temperature</span>
+                        <span class="sensor-val" id="tempVal">{{ sensors.temperature }}°C</span>
+                    </div>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon"><i class="fa-solid fa-droplet text-blue"></i></div>
+                    <div class="sensor-info">
+                        <span class="sensor-label">Humidity</span>
+                        <span class="sensor-val" id="humidityVal">{{ sensors.humidity }}%</span>
+                    </div>
+                </div>
+
+                <div class="sensor-card">
+                    <div class="sensor-icon"><i class="fa-solid fa-water text-emerald"></i></div>
+                    <div class="sensor-info">
+                        <span class="sensor-label">Soil Moisture</span>
+                        <span class="sensor-val" id="soilVal">{{ sensors.soil_moisture }}%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Actions Row: Image Upload & Crop Registration (7+ Input Fields) -->
+        <div class="grid-2-col">
+            <!-- Leaf Disease Detector Upload Card -->
+            <div class="glass-card">
+                <h3 class="card-title"><i class="fa-solid fa-cloud-arrow-up text-emerald"></i> Upload Crop Leaf Image</h3>
+                <p class="text-muted">Select or drop a leaf image to diagnose plant pathogens and retrieve instant treatment recommendations.</p>
+
+                <form action="{{ url_for('main.upload_image') }}" method="POST" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label>Target Crop Plot</label>
+                        <select name="crop_name" class="form-select" required>
+                            {% if crops %}
+                                {% for crop in crops %}
+                                    <option value="{{ crop.crop_name }}">{{ crop.crop_name }} ({{ crop.crop_variety }} - {{ crop.location }})</option>
+                                {% endfor %}
+                            {% else %}
+                                <option value="Tomato">Tomato (Arka Vikas - North Plot A)</option>
+                                <option value="Corn (Maize)">Corn (Maize - HQPM-1 - East Plot B)</option>
+                                <option value="Wheat">Wheat (HD-2967 - South Field C)</option>
+                                <option value="Cotton">Cotton (Bt Cotton II - West Plot D)</option>
+                                <option value="Apple">Apple (Royal Gala - Orchard Plot 1)</option>
+                                <option value="Rice (Paddy)">Rice (Paddy - Basmati 1121 - Basin E)</option>
+                                <option value="Potato">Potato (Kufri Jyoti - Central Plot F)</option>
+                            {% endif %}
+                        </select>
+                    </div>
+
+                    <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click();">
+                        <i class="fa-solid fa-image dropzone-icon"></i>
+                        <p id="dropzoneText">Drag & Drop crop leaf image here, or <strong>Browse</strong></p>
+                        <input type="file" id="fileInput" name="file" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
+                        <div id="imagePreviewContainer" class="preview-container" style="display: none;">
+                            <img id="imagePreview" src="" alt="Selected Leaf Preview">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block mt-3"><i class="fa-solid fa-microscope"></i> Detect Disease & Generate Advisory</button>
+                </form>
+            </div>
+
+            <!-- Crop Registration Card (Enhanced 8 Input Fields) -->
+            <div class="glass-card">
+                <h3 class="card-title"><i class="fa-solid fa-plus-circle text-emerald"></i> Register Crop Field Plot (8 Inputs)</h3>
+                <p class="text-muted">Add new crop plots with comprehensive agronomic soil, variety, and irrigation parameters.</p>
+
+                <form action="{{ url_for('main.add_crop') }}" method="POST">
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>1. Crop Name</label>
+                            <input type="text" name="crop_name" placeholder="e.g. Tomato, Wheat, Rice" required>
+                        </div>
+                        <div class="form-group col">
+                            <label>2. Hybrid / Variety</label>
+                            <input type="text" name="crop_variety" placeholder="e.g. Arka Vikas, HD-2967" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>3. Crop Family Type</label>
+                            <input type="text" name="crop_type" placeholder="e.g. Solanaceae, Poaceae" required>
+                        </div>
+                        <div class="form-group col">
+                            <label>4. Farm Name</label>
+                            <input type="text" name="farm_name" value="{{ farm_name }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>5. Planting Date</label>
+                            <input type="date" name="planting_date" value="2026-08-01" required>
+                        </div>
+                        <div class="form-group col">
+                            <label>6. Plot Location</label>
+                            <input type="text" name="location" placeholder="e.g. Field Block 4" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col">
+                            <label>7. Soil & Irrigation Method</label>
+                            <input type="text" name="soil_irrigation" placeholder="e.g. Clay Loam - Drip Irrigation" required>
+                        </div>
+                        <div class="form-group col">
+                            <label>8. Field Area Size</label>
+                            <input type="text" name="field_area" placeholder="e.g. 3.5 Acres / 1.4 Ha" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary btn-block mt-2"><i class="fa-solid fa-floppy-disk"></i> Register Crop Plot</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Registered Crop Plot Varieties Table (Showing 7+ Fields) -->
+        <div class="glass-card my-4">
+            <h3 class="card-title"><i class="fa-solid fa-list-check text-emerald"></i> Registered Crop Field Plots ({{ crops|length }} Plots)</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Plot ID</th>
+                            <th>Crop Name</th>
+                            <th>Variety</th>
+                            <th>Crop Family</th>
+                            <th>Planting Date</th>
+                            <th>Location Plot</th>
+                            <th>Soil & Irrigation</th>
+                            <th>Field Area</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if crops %}
+                            {% for c in crops %}
+                                <tr>
+                                    <td>#{{ c.id }}</td>
+                                    <td><strong>{{ c.crop_name }}</strong></td>
+                                    <td><span class="badge badge-normal">{{ c.crop_variety }}</span></td>
+                                    <td>{{ c.crop_type }}</td>
+                                    <td>{{ c.planting_date }}</td>
+                                    <td><i class="fa-solid fa-location-dot text-emerald"></i> {{ c.location }}</td>
+                                    <td>{{ c.soil_irrigation }}</td>
+                                    <td><strong>{{ c.field_area }}</strong></td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">No crop plots registered yet. Use the form above to add a crop plot!</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Diagnostic History Table -->
+        <div class="glass-card my-4">
+            <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left text-emerald"></i> Recent Diagnostic History</h3>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Crop</th>
+                            <th>Leaf Sample</th>
+                            <th>Diagnosed Disease</th>
+                            <th>Confidence</th>
+                            <th>Severity</th>
+                            <th>Timestamp</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if records %}
+                            {% for r in records %}
+                                <tr>
+                                    <td>#{{ r.id }}</td>
+                                    <td><strong>{{ r.crop_name }}</strong></td>
+                                    <td><img src="{{ url_for('static', filename=r.image_path) }}" class="table-thumb" alt="Leaf Thumb"></td>
+                                    <td>
+                                        {% if 'Healthy' in r.disease_detected %}
+                                            <span class="badge badge-success"><i class="fa-solid fa-check"></i> {{ r.disease_detected }}</span>
+                                        {% else %}
+                                            <span class="badge badge-warning"><i class="fa-solid fa-triangle-exclamation"></i> {{ r.disease_detected }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ r.confidence }}%</td>
+                                    <td>{{ r.severity }}</td>
+                                    <td>{{ r.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td>
+                                        <a href="{{ url_for('main.result', record_id=r.id) }}" class="btn btn-sm btn-outline"><i class="fa-solid fa-file-medical"></i> Advisory</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">No disease diagnostic records logged yet. Upload an image above!</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+  {
+    "timestamp": "2026-08-17T12:00:00Z",
+    "temperature": 29.0,
+    "humidity": 72.0,
+    "soil_moisture": 48.0,
+    "status": "Normal"
+  },
+  {
+    "timestamp": "2026-08-17T13:00:00Z",
+    "temperature": 30.2,
+    "humidity": 70.5,
+    "soil_moisture": 46.8,
+    "status": "Normal"
+  },
+  {
+    "timestamp": "2026-08-17T14:00:00Z",
+    "temperature": 28.5,
+    "humidity": 74.1,
+    "soil_moisture": 49.2,
+    "status": "Optimal"
+  }
+]

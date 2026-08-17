@@ -1,0 +1,2 @@
+Flask Application Running Successfully on http://localhost:5000
+{'humidity': 72.0, 'soil_moisture': 48.0, 'status': 'Normal', 'temperature': 29.0, 'timestamp': '2026-08-17 10:31:25'}
