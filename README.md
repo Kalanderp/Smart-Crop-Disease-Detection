@@ -1,4 +1,4 @@
-# Smart Crop Disease Detection & Advisory System 🌾🛡️
+# Smart Crop Disease Detection & Advisory Platform (Branch B)
 
 An intelligent agricultural monitoring platform designed for small and enterprise farmers. The system enables farmer registration, crop track management, computer vision leaf disease diagnosis, AI-driven treatment advisory, and real-time environmental monitoring (MQTT sensor simulator).
 
