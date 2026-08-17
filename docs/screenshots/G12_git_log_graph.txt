@@ -1,0 +1,12 @@
+==================== G12: Git Commit History Graph ====================
+*   c0e3e22 (HEAD -> main, develop) fix: resolve README merge conflict
+|\  
+| * 36b53c2 (feature/conflict-branch-b) docs: update README title for Branch B
+* | f3c66a0 (feature/conflict-branch-a) docs: update README title for Branch A
+|/  
+* 392dd8b (feature/dashboard) feat: add crop registration and analytics dashboard
+* 5605e1d (feature/advisory) feat: add treatment recommendation advisory engine
+* b86fb37 (feature/sensor-monitoring) feat: add environmental monitoring telemetry module
+* ef32904 (feature/disease-detection) feat: add crop-aware disease detection module
+* ffc3984 (feature/authentication) feat: add farmer registration and login
+* e874708 chore: initialize smart crop disease project

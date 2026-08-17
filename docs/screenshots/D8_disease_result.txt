@@ -1,0 +1,5 @@
+==================== D8: Disease Detection Result ====================
+Target Crop: Sugarcane
+Diagnosed Disease: Sugarcane Red Rot (Colletotrichum falcatum)
+Confidence Score: 93.4%
+Severity: Severe

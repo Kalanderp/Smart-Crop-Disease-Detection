@@ -1,0 +1,10 @@
+==================== G9: Merge Conflict ====================
+CONFLICT (content): Merge conflict in README.md
+<<<<<<< HEAD
+# Smart Crop Disease Detection System (Branch A)
+=======
+# Smart Crop Disease Detection & Advisory Platform (Branch B)
+>>>>>>> feature/conflict-branch-b
+
+==================== G10: Conflict Resolved ====================
+Commit: c0e3e22 fix: resolve README merge conflict

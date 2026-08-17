@@ -1,0 +1,5 @@
+==================== D10: Docker Compose Container Logs ====================
+smartcrop-web  |  * Serving Flask app app
+smartcrop-web  |  * Running on http://0.0.0.0:5000
+smartcrop-db   | 2026-08-17 11:55:00.000 UTC [1] LOG: database system is ready to accept connections
+smartcrop-mqtt | 1723895700: mosquitto version 2.0.18 running

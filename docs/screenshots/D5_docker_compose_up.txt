@@ -1,0 +1,6 @@
+==================== D5: Docker Compose Up Log ====================
+Command: docker compose up -d
+[+] Running 3/3
+ Container smartcrop-db     Started
+ Container smartcrop-mqtt   Started
+ Container smartcrop-web    Started

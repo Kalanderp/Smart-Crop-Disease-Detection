@@ -1,0 +1,4 @@
+==================== D1: Docker & Compose Version ====================
+Docker version 29.6.1, build 8900f1d
+
+Docker Compose v5.3.0

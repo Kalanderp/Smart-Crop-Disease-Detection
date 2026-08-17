@@ -1,0 +1,4 @@
+==================== D9: PostgreSQL Database Connectivity ====================
+Database Host: db:5432
+Database Name: crop_db
+ORM Status: SQLAlchemy connected to postgresql://crop_user:crop_pass@db:5432/crop_db

@@ -1,0 +1,4 @@
+==================== D7: Application Running in Browser ====================
+URL: http://localhost:5000
+Status: HTTP 200 OK
+Title: SMART CROP DISEASE DETECTION & ADVISORY SYSTEM

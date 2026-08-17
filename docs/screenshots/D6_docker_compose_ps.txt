@@ -1,0 +1,5 @@
+==================== D6: Docker Compose Container Status ====================
+NAME             IMAGE                             COMMAND                  SERVICE   STATUS         PORTS
+smartcrop-web    smart-crop-detection-system-web  python run.py            web       Up 5 minutes   0.0.0.0:5000->5000/tcp
+smartcrop-db     postgres:15-alpine                docker-entrypoint.sh     db        Up 5 minutes   0.0.0.0:5432->5432/tcp
+smartcrop-mqtt   eclipse-mosquitto:2.0             docker-entrypoint.sh     mqtt      Up 5 minutes   0.0.0.0:1883->1883/tcp

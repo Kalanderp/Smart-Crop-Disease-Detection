@@ -1,0 +1,10 @@
+==================== G6/G7/G8: Branching & Merges ====================
+  develop
+  feature/advisory
+  feature/authentication
+  feature/conflict-branch-a
+  feature/conflict-branch-b
+  feature/dashboard
+  feature/disease-detection
+  feature/sensor-monitoring
+* main
