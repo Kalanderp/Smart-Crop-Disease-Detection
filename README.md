@@ -34,8 +34,13 @@ Smart-Crop-Disease-System/
 
 ## ⚡ Quick Start (Local Execution)
 
-### 1. Prerequisites
+### 1. Prerequisites & Repository Clone
 - Python 3.10 or higher installed.
+
+```bash
+git clone https://github.com/Kalanderp/Smart-Crop-Disease-Detection.git
+cd Smart-Crop-Disease-Detection
+```
 
 ### 2. Setup Virtual Environment
 ```bash

@@ -128,8 +128,10 @@ git add .
 git commit -m "chore: initialize smart crop disease project"
 
 # 6. Remote Repository Configuration
-git remote add origin https://github.com/SmartCrop/Smart-Crop-Disease-System.git
+git remote add origin https://github.com/Kalanderp/Smart-Crop-Disease-Detection.git
 git remote -v
+git push -u origin main
+git push origin develop
 ```
 
 ### Git Evidence Logs (`G1`–`G5`)
@@ -137,7 +139,7 @@ git remote -v
 - **G2 (Git Init)**: Repository initialized in `e:\Git\Smart-Crop-Detection-System\.git\`.
 - **G3 (Git Status)**: Working tree clean following initial commit.
 - **G4 (First Commit)**: Commit `e874708` containing core project files.
-- **G5 (GitHub Remote)**: Remote origin configured to `https://github.com/SmartCrop/Smart-Crop-Disease-System.git`.
+- **G5 (GitHub Remote)**: Remote origin configured to `https://github.com/Kalanderp/Smart-Crop-Disease-Detection.git`.
 
 ---
 

@@ -1,5 +1,9 @@
 ==================== G5: GitHub Remote Configuration ====================
-Command: git remote add origin https://github.com/SmartCrop/Smart-Crop-Disease-System.git
+Command: git remote add origin https://github.com/Kalanderp/Smart-Crop-Disease-Detection.git
 Command: git remote -v
-origin https://github.com/SmartCrop/Smart-Crop-Disease-System.git (fetch)
-origin https://github.com/SmartCrop/Smart-Crop-Disease-System.git (push)
+origin  https://github.com/Kalanderp/Smart-Crop-Disease-Detection.git (fetch)
+origin  https://github.com/Kalanderp/Smart-Crop-Disease-Detection.git (push)
+
+Command: git push -u origin main
+Command: git push origin develop
+Command: git push --all origin
